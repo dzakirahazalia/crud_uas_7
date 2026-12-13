@@ -109,12 +109,24 @@
                     <label class="form-label">Gambar Kuliner</label>
                     <input type="file"
                            name="gambar"
+                           id="gambar"
                            class="form-control"
                            accept=".jpg,.jpeg,.png,.webp"
                            required>
+
                     <small class="text-muted">
                         Format JPG, JPEG, PNG, atau WEBP. Maksimal 2 MB.
                     </small>
+
+                    <!-- PREVIEW GAMBAR -->
+                    <div class="mt-3">
+                        <img id="preview-gambar"
+                             src=""
+                             alt="Preview Gambar"
+                             style="display:none; width:250px; height:180px; object-fit:cover; border-radius:10px; border:1px solid #ddd;">
+
+                        <p id="nama-file" class="text-muted mt-2"></p>
+                    </div>
                 </div>
 
                 <button type="submit" class="btn-green">
@@ -132,5 +144,24 @@
 
     </div>
 </section>
+
+<script>
+    document.getElementById('gambar').addEventListener('change', function(event) {
+
+        const file = event.target.files[0];
+        const preview = document.getElementById('preview-gambar');
+        const namaFile = document.getElementById('nama-file');
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+            namaFile.textContent = file.name;
+        } else {
+            preview.style.display = 'none';
+            namaFile.textContent = '';
+        }
+
+    });
+</script>
 
 @endsection
